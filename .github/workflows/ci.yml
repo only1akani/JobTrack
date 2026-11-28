@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore
+        run: dotnet restore JobTrack.sln
+
+      - name: Build
+        run: dotnet build JobTrack.sln --no-restore -c Release
+
+      - name: Test
+        run: dotnet test JobTrack.sln --no-build -c Release
